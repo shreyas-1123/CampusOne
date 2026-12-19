@@ -9,11 +9,19 @@ CampusOne aims to make student data management easier, faster, and more organize
 ## ✨ Features
 
 - 📊 Modern Dashboard
+![CampusOne Dashboard](screenshots/dashboard.png)
 - 👨‍🎓 Student Management
+![Students Directory](screenshots/students.png)
 - 📚 Course Management
+![Course Management](screenshots/courses.png)
 - 🏢 Department Management
+![Department Management](screenshots/departments.png)
 - 📅 Attendance Management
+![Attendance Management](screenshots/attendance.png)
 - 📝 Examination Management
+![Examination Management](screenshots/examinations.png)
+- Login Page
+![Login Page](screenshots/login.png)
 - 🔍 Student Record Search
 - ✏️ Create, Read, Update, and Delete (CRUD) Operations
 - 🗄️ MySQL Database Integration
