@@ -1,0 +1,1099 @@
+{% load socialaccount %}
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CampusOne - Student Management System</title>
+<style>
+:root{--blue:#405de6;--navy:#172554;--bg:#f5f7fc;--ink:#172033;--muted:#78849a;--line:#e7eaf2}*{box-sizing:border-box}body{margin:0;font:14px "Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.auth{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:white}.hero{background:linear-gradient(145deg,#172554,#405de6);color:white;padding:55px;display:flex;flex-direction:column;justify-content:space-between}.brand{font-size:22px;font-weight:800}.brand b{background:#ffffff24;padding:10px;border-radius:12px;margin-right:9px}.hero h1{font-size:clamp(34px,4vw,54px);line-height:1.1;max-width:520px;margin:0 0 18px}.hero p{color:#dce3ff;line-height:1.7;max-width:440px}.hero small{color:#dce3ff}.auth-side{display:grid;place-items:center;padding:30px}.authbox{width:100%;max-width:410px}.authbox h2{font-size:28px;margin:0 0 7px}.muted{color:var(--muted);font-size:13px;margin:0 0 26px}.field{margin:0 0 15px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px;color:#4d5870}.field input,.field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;outline:none}.field input:focus,.field select:focus,.search:focus{border-color:#8799f1;box-shadow:0 0 0 3px #405de61a}.btn{border:0;border-radius:8px;padding:11px 15px;font-weight:700;font-size:12px}
+.primary{background:var(--blue);color:white}.light{background:white;border:1px solid var(--line);color:#46516a}.block{width:100%;padding:13px}.switch{text-align:center;font-size:12px;color:var(--muted);margin-top:20px}.switch a{color:var(--blue);font-weight:700;text-decoration:none}.demo{background:#f2f4ff;padding:12px;border-radius:8px;font-size:11px;color:#68738c;line-height:1.6;margin-top:20px}
+.app{display:flex;min-height:100vh}.sidebar{width:238px;background:#121d3c;color:#dce4ff;padding:22px 14px;display:flex;flex-direction:column;flex-shrink:0}.sidebar .brand{padding:0 9px 28px;font-size:19px}.navlabel{font-size:10px;letter-spacing:1.2px;color:#8592b8;padding:13px 10px 6px;font-weight:800}.nav a{display:flex;gap:12px;padding:11px 12px;margin:3px 0;border-radius:8px;text-decoration:none;color:#bac5e2;font-size:13px}.nav a:hover,.nav a.active{background:#293966;color:white}.nav a i{font-style:normal;width:18px;text-align:center}.sideuser{margin-top:auto;border-top:1px solid #ffffff20;padding:17px 8px 0;font-size:12px}.sideuser small{display:block;color:#9eaccd;margin-top:4px}
+main{flex:1;min-width:0}.top{height:70px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}.crumb{font-size:13px;color:var(--muted)}.topright{display:flex;align-items:center;gap:13px;font-size:12px;font-weight:700}.avatar{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;background:#e9edff;color:var(--blue);font-weight:800}.content{padding:27px 28px;max-width:1500px;margin:auto}.head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:22px}.head h1{margin:0 0 6px;font-size:25px}.head p{margin:0;color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:11px;box-shadow:0 2px 8px #1b2b4d05}.stat{padding:17px}.stat label{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:27px;margin:10px 0 3px}.stat small{color:var(--muted);font-size:10px}.panel{overflow:hidden;margin-bottom:17px}.panelhead{padding:17px 19px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.panelhead h2{font-size:15px;margin:0 0 4px}.panelhead p{font-size:11px;color:var(--muted);margin:0}.tools{display:flex;gap:8px;flex-wrap:wrap}.search, .tools select{padding:10px;border:1px solid var(--line);border-radius:8px;font-size:12px;outline:none}.search{width:220px}table{width:100%;border-collapse:collapse;min-width:680px}th{text-align:left;background:#fbfcfe;color:#8994a7;font-size:10px;letter-spacing:.7px;padding:13px 16px}td{padding:13px 16px;border-top:1px solid #eff1f5;font-size:12px}tbody tr:hover{background:#fafbff}.pill{padding:5px 9px;border-radius:20px;background:#e6f6ef;color:#16845b;font-size:10px;font-weight:700}.pill.Inactive,.pill.Absent,.pill.Pending{background:#fff1e5;color:#b56b1c}.pill.Upcoming{background:#edf1ff;color:#405de6}.act{border:1px solid var(--line);background:white;border-radius:6px;padding:6px 8px;margin-right:4px;font-size:11px}.foot{padding:12px 17px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:15px}.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px}.quick button{text-align:left;background:#fff;border:1px solid var(--line);border-radius:9px;padding:15px}.quick b{display:block;margin:7px 0 4px}.quick span{font-size:11px;color:var(--muted)}.empty{text-align:center;padding:30px;color:var(--muted)}.modalback{display:none;position:fixed;inset:0;background:#101a3c88;z-index:5;align-items:center;justify-content:center;padding:15px}.modalback.show{display:flex}.modal{background:white;padding:22px;border-radius:13px;width:100%;max-width:520px;max-height:90vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modalhead h2{margin:0;font-size:18px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.formgrid .field.full{grid-column:1/-1}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.toast{display:none;position:fixed;bottom:22px;right:22px;background:#172554;color:white;padding:12px 17px;border-radius:8px;z-index:9;font-size:12px}
+@media(max-width:900px){.sidebar{width:195px}.stats{grid-template-columns:repeat(2,1fr)}.content{padding:20px}.top{padding:0 20px}}@media(max-width:650px){.auth{grid-template-columns:1fr}.hero{display:none}.sidebar{width:58px;padding:17px 6px}.sidebar .brand{font-size:0;padding:0 4px 22px}.sidebar .brand b{font-size:18px}.navlabel,.nav a span,.sideuser{display:none}.nav a{justify-content:center;padding:12px 3px}.nav a i{font-size:17px}.top{padding:0 11px;height:60px}.content{padding:16px 11px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:22px}.head{flex-direction:column}.panelhead{align-items:flex-start;flex-direction:column}.tools{width:100%}.search{flex:1;min-width:100px}.twocol{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.formgrid .field.full{grid-column:auto}.topright .who{display:none}}
+
+/* Motion, theme and interaction enhancements */
+:root{color-scheme:light;--surface:#fff;--surface-2:#fbfcfe;--border:var(--line);--text:var(--ink);--shadow:0 8px 28px rgba(25,40,80,.07)}
+body{transition:background .28s ease,color .28s ease}
+.app, .sidebar, .top, .panel, .stat, .modal, .field input, .field select, .search, td, th, .act, .btn, .quick button{transition:background-color .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease,transform .2s ease}
+.theme-toggle{width:37px;height:37px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;display:grid;place-items:center;font-size:17px;cursor:pointer}
+.theme-toggle:hover{transform:rotate(12deg) scale(1.06);box-shadow:0 5px 14px #405de622}
+.btn,.act,.quick button,.nav a,.theme-toggle{position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 15px #405de626}
+.panel,.stat{animation:riseIn .48s cubic-bezier(.2,.75,.25,1) both}
+.stat:nth-child(2){animation-delay:.05s}.stat:nth-child(3){animation-delay:.1s}.stat:nth-child(4){animation-delay:.15s}
+#content.page-enter{animation:pageEnter .32s ease both}
+@keyframes pageEnter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+tbody tr{animation:rowIn .28s ease both}tbody tr:nth-child(2){animation-delay:.025s}tbody tr:nth-child(3){animation-delay:.05s}tbody tr:nth-child(4){animation-delay:.075s}tbody tr:nth-child(5){animation-delay:.1s}
+@keyframes rowIn{from{opacity:0;transform:translateX(-5px)}to{opacity:1;transform:translateX(0)}}
+.quick button:hover{transform:translateY(-3px);border-color:#aab7ff;box-shadow:0 8px 18px #405de615}
+.nav a{transition:background .2s ease,transform .2s ease,color .2s ease}.nav a:hover{transform:translateX(3px)}
+.modalback.show .modal{animation:modalPop .25s cubic-bezier(.2,.8,.2,1) both}
+@keyframes modalPop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.ripple{position:absolute;border-radius:50%;background:#ffffff65;transform:scale(0);animation:ripple .55s linear;pointer-events:none}
+@keyframes ripple{to{transform:scale(4);opacity:0}}
+.toast{animation:toastIn .25s ease both}
+@keyframes toastIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+body[data-theme="dark"]{color-scheme:dark;--bg:#0c1222;--ink:#e8ecf8;--muted:#a0abc1;--line:#29334b;--surface:#151e32;--surface-2:#1b263d;background:var(--bg);color:var(--ink)}
+body[data-theme="dark"] .app{background:var(--bg)}
+body[data-theme="dark"] .top,body[data-theme="dark"] .panel,body[data-theme="dark"] .stat,body[data-theme="dark"] .modal{background:var(--surface);border-color:var(--line);color:var(--ink)}
+body[data-theme="dark"] .top{border-bottom-color:var(--line)}
+body[data-theme="dark"] .crumb,body[data-theme="dark"] .head p,body[data-theme="dark"] .panelhead p,body[data-theme="dark"] .stat label,body[data-theme="dark"] .stat small,body[data-theme="dark"] .foot{color:var(--muted)}
+body[data-theme="dark"] th{background:var(--surface-2);color:#aab5cc}
+body[data-theme="dark"] td{border-top-color:var(--line);color:#dce3f2}
+body[data-theme="dark"] tbody tr:hover{background:#202c45}
+body[data-theme="dark"] .search,body[data-theme="dark"] .tools select,body[data-theme="dark"] .field input,body[data-theme="dark"] .field select{background:#101a2d;color:#e8ecf8;border-color:var(--line)}
+body[data-theme="dark"] .act,body[data-theme="dark"] .light,body[data-theme="dark"] .quick button,body[data-theme="dark"] .theme-toggle{background:#202b43;color:#e8ecf8;border-color:#35415d}
+body[data-theme="dark"] .avatar{background:#293b70;color:#cbd5ff}
+body[data-theme="dark"] .pill.Active,body[data-theme="dark"] .pill.Present,body[data-theme="dark"] .pill.Completed{background:#123d35;color:#8be0bd}
+body[data-theme="dark"] .pill.Inactive,body[data-theme="dark"] .pill.Absent,body[data-theme="dark"] .pill.Pending{background:#49321d;color:#ffd09a}
+body[data-theme="dark"] .pill.Upcoming{background:#293866;color:#c3ceff}
+body[data-theme="dark"] hr{border-color:var(--line)!important}
+body[data-theme="dark"] .modalback{background:#020611b8}
+body[data-theme="dark"] .field label{color:#c2cce0}
+body[data-theme="dark"] .sidebar{background:#080f20}
+body[data-theme="dark"] .toast{background:#344b9f}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+/* Fixed navigation + independent content scrolling */
+.app{
+  height:100vh;
+  min-height:0;
+  overflow:hidden;
+}
+.sidebar{
+  position:fixed;
+  inset:0 auto 0 0;
+  height:100vh;
+  min-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#53658f transparent;
+  z-index:4;
+}
+.sidebar::-webkit-scrollbar{width:5px}
+.sidebar::-webkit-scrollbar-thumb{background:#53658f;border-radius:8px}
+.app>main{
+  margin-left:238px;
+  width:calc(100% - 238px);
+  height:100vh;
+  min-height:0;
+  overflow-y:scroll;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  scroll-behavior:smooth;
+  scrollbar-gutter:stable;
+}
+.top{
+  position:sticky;
+  top:0;
+  z-index:3;
+}
+.content{
+  min-height:calc(100vh - 70px);
+  width:100%;
+  overflow-wrap:anywhere;
+}
+/* Keep the navigation stable while only the workspace scrolls */
+.sidebar .brand{position:sticky;top:0;background:inherit;z-index:1;padding-top:2px}
+@media(max-width:900px){
+  .sidebar{width:195px}
+  .app>main{margin-left:195px;width:calc(100% - 195px)}
+}
+@media(max-width:650px){
+  .sidebar{width:58px}
+  .app>main{margin-left:58px;width:calc(100% - 58px);overflow-y:scroll}
+  .content{min-height:calc(100vh - 60px)}
+}
+/* A little more feedback while navigating and working */
+.nav a.active{box-shadow:inset 3px 0 0 #91a7ff}
+.nav a:focus-visible,.btn:focus-visible,.act:focus-visible,.theme-toggle:focus-visible{
+  outline:2px solid #91a7ff;outline-offset:2px
+}
+.stat:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+
+.auth{position:relative;min-height:100vh;grid-template-columns:minmax(0,1.1fr) minmax(420px,.9fr);background:#f5f7ff}
+.hero{position:relative;isolation:isolate;overflow:hidden;gap:40px;padding:clamp(34px,6vw,88px);background:linear-gradient(135deg,#10264f 0%,#193e78 48%,#5469e8 100%)}
+.hero:before,.hero:after{position:absolute;z-index:-1;border-radius:50%;content:"";filter:blur(1px)}
+.hero:before{width:440px;height:440px;right:-170px;top:-130px;background:radial-gradient(circle,#b2bcff44,transparent 70%)}
+.hero:after{width:380px;height:380px;left:-180px;bottom:-180px;background:radial-gradient(circle,#52c8d933,transparent 70%)}
+.hero .brand,.sidebar .brand{display:flex;align-items:center;gap:12px;letter-spacing:-.03em}
+.hero .brand b,.sidebar .brand b{display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid #ffffff32;border-radius:14px;background:#ffffff1a;color:white;font-size:15px}
+.hero-copy{max-width:620px;margin:auto 0}
+.hero-kicker,.login-kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.hero-kicker{padding:9px 12px;border:1px solid #ffffff30;border-radius:999px;background:#ffffff12;color:#dfe7ff}
+.hero h1{max-width:620px;margin:22px 0 16px;font-size:clamp(38px,5vw,66px);letter-spacing:-.055em}
+.hero p{max-width:490px;font-size:15px}
+.hero-art{position:absolute;right:5%;bottom:3%;width:min(43%,430px);height:auto;filter:drop-shadow(0 26px 35px #06133840);animation:artFloat 7s ease-in-out infinite}
+@keyframes artFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.auth-side{padding:clamp(18px,4vw,54px);background:radial-gradient(ellipse at 80% 8%,#dfe5ff 0,transparent 38%),#f8f9fd}
+.authbox{max-width:460px;padding:clamp(22px,3vw,34px);border:1px solid #ffffffd9;border-radius:24px;background:#ffffffd9;box-shadow:0 24px 70px #25396c18;backdrop-filter:blur(20px);animation:loginRise .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes loginRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.login-kicker{margin-bottom:13px;color:#5266d9}.login-kicker:before{width:7px;height:7px;border-radius:50%;background:#20b78b;content:""}
+.authbox h2{margin-bottom:8px;font-size:30px;letter-spacing:-.04em}
+.authbox .muted{margin-bottom:19px;color:#77829b;line-height:1.55}
+.role-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 21px;padding:5px;border:1px solid #e8ebf3;border-radius:12px;background:#f5f6fb}
+.role-picker a{padding:10px 6px;border-radius:9px;color:#66718a;text-align:center;text-decoration:none;font-size:12px;font-weight:750;transition:background .2s,color .2s,box-shadow .2s}
+.role-picker a:hover{color:#2e3d83}.role-picker a.active{background:#fff;color:#354ed0;box-shadow:0 2px 8px #17255412}
+.authbox .field{margin-bottom:14px}.authbox .field label{color:#3d4862;font-size:12px}
+.authbox .field input{padding:13px 14px;border-color:#e1e5ef;border-radius:11px;background:#fff}
+.password-field{position:relative}.password-field input{padding-right:76px!important}
+.password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;border-radius:7px;padding:6px 8px;background:transparent;color:#56627d;font-size:11px;font-weight:700}
+.password-toggle:hover{background:#f1f3fa}
+.login-options{display:flex;align-items:center;justify-content:space-between;margin:1px 0 18px;font-size:11px;color:#68738c}
+.remember-option{display:inline-flex;align-items:center;gap:7px}.remember-option input{accent-color:#405de6}
+.forgot-link{color:#465bd2;font-weight:700;text-decoration:none}.forgot-link:hover{text-decoration:underline}
+.login-submit{display:flex;align-items:center;justify-content:center;gap:10px;min-height:47px;border-radius:11px;font-size:13px;background:linear-gradient(105deg,#3855d9,#6474f2);box-shadow:0 8px 18px #405de633}
+.login-submit:disabled{cursor:wait;opacity:.78;transform:none}
+.login-spinner{width:16px;height:16px;border:2px solid #ffffff70;border-top-color:white;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.login-error{margin:0 0 14px;padding:10px 12px;border:1px solid #f3c4c6;border-radius:9px;background:#fff2f2;color:#a52c35;font-size:12px}
+.demo{margin-top:19px;padding:13px 14px;border:1px solid #e4e8fb;border-radius:12px;background:linear-gradient(135deg,#f5f6ff,#f9fbff);color:#69748c}
+.auth-divider{display:flex;align-items:center;gap:12px;margin:17px 0;color:#8a93a6;font-size:10px}
+.auth-divider:before,.auth-divider:after{height:1px;flex:1;background:#e6e9ef;content:""}
+.demo-auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.demo-auth-actions.single-action{grid-template-columns:1fr}
+.demo-auth-button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px;border:1px solid #e1e5ef;border-radius:10px;background:#fff;color:#35415d;font-size:11px;font-weight:750;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
+.demo-auth-button:hover{transform:translateY(-1px);border-color:#b9c3e6;background:#f9faff;box-shadow:0 5px 13px #17255410}
+.google-g{font-size:16px;font-weight:900;background:conic-gradient(from -45deg,#4285f4 0 25%,#34a853 25% 50%,#fbbc05 50% 75%,#ea4335 75%);background-clip:text;-webkit-text-fill-color:transparent}
+.login-info{margin-top:11px;padding:10px 12px;border:1px solid #dfe5fb;border-radius:9px;background:#f4f6ff;color:#4f5f95;font-size:11px;line-height:1.5}
+.demo-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;color:#33416d;font-size:11px;font-weight:800}
+.demo-title span{color:#8590aa;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.demo-grid{display:grid;grid-template-columns:1fr;gap:4px}
+.demo-row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid #e8ebf5;font-size:10px}
+.demo-row b{color:#34456f}.demo-row code{color:#5266bc;font:600 10px ui-monospace,Consolas,monospace}
+.login-footnote{margin:14px 0 0;color:#8a93a6;text-align:center;font-size:10px}
+.sidebar{background:linear-gradient(180deg,#121d3c,#17274a)}
+.sidebar .brand{padding-bottom:22px;color:white;font-size:18px}
+.sidebar .brand b{width:36px;height:36px;border-radius:12px;font-size:12px}
+.nav{display:grid;gap:3px}
+.nav a{align-items:center;border:1px solid transparent;transition:all .2s ease}
+.nav a.active{background:#344a7d;border-color:#536ca0;box-shadow:inset 3px 0 #92a7ff}
+.sideuser{color:#eef2ff}
+.sideuser small{color:#abb8d5}
+.role-chip{padding:5px 9px;border-radius:999px;background:#edf0ff;color:#455bd4;font-size:10px;font-weight:800;text-transform:capitalize}
+.empty-state{padding:25px;border:1px dashed #d6dced;border-radius:12px;background:#fbfcff;color:#77829b;text-align:center;font-size:13px}
+.empty-state strong{display:block;margin-bottom:6px;color:#354265;font-size:14px}
+.dashboard-note{margin-top:13px;color:#78849a;font-size:11px;line-height:1.6}
+.readonly-badge{display:inline-flex;padding:5px 8px;border-radius:999px;background:#eef1fb;color:#65718a;font-size:9px;font-weight:800;text-transform:uppercase}
+.sidebar .navlabel{color:#99a8cd}
+@media(max-width:900px){.auth{grid-template-columns:minmax(0,1fr) minmax(390px,.95fr)}.hero{padding:34px}.hero-art{right:1%;width:48%}}
+@media(max-width:700px){.auth{display:flex;min-height:100vh;flex-direction:column}.hero{min-height:235px;padding:22px 24px 28px}.hero-copy{margin:28px 0 0}.hero h1{margin:12px 0 8px;font-size:34px}.hero p{margin:0;font-size:12px}.hero-art{right:12px;bottom:2px;width:170px;opacity:.55}.hero>small{position:relative;z-index:1}.auth-side{flex:1;padding:20px 14px 26px}.authbox{max-width:480px;padding:22px;border-radius:19px}}
+@media(max-width:650px){.app{display:block}.sidebar{position:sticky;top:0;z-index:4;width:100%;height:auto;padding:8px 12px;border-bottom:1px solid #ffffff20}.sidebar .brand{display:none}.sidebar .navlabel,.sidebar .sideuser{display:none}.sidebar .nav{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px}.sidebar .nav a{flex:0 0 auto;justify-content:center;gap:6px;margin:0;padding:9px 10px;font-size:10px}.sidebar .nav a i{width:auto}.sidebar .nav a span{display:inline}.app>main{width:100%;margin-left:0;overflow:visible}.top{height:58px}.content{padding:17px 13px}.topright{gap:7px}.topright .who{display:none}.role-chip{display:none}}
+
+</style></head><body>
+<section class="auth" id="auth">
+ <div class="hero"><div class="brand"><b>C1</b>CampusOne</div><div class="hero-copy"><span class="hero-kicker">Student Management System</span><h1>Everything your campus needs, in one place.</h1><p>Bring student records, academic progress and daily campus operations together in one clear workspace.</p></div><svg class="hero-art" viewBox="0 0 440 300" role="img" aria-label="Illustration of a university building"><defs><linearGradient id="campusRoof" x1="0" x2="1"><stop stop-color="#f8d990"/><stop offset="1" stop-color="#f8b86d"/></linearGradient><linearGradient id="campusWall" x1="0" x2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dfe8ff"/></linearGradient></defs><ellipse cx="227" cy="266" rx="190" ry="20" fill="#16275a" opacity=".24"/><path d="M56 133 220 49l164 84H56Z" fill="url(#campusRoof)"/><path d="M77 136h286v122H77z" fill="url(#campusWall)"/><path d="M46 133h328v17H46z" fill="#f3f5ff"/><path d="M196 82h48v52h-48z" fill="#fbfcff"/><path d="M186 82h68l-34-26z" fill="#f4ba73"/><path d="M206 95h28v39h-28z" fill="#6c83c9"/><path d="M99 164h45v38H99zM164 164h45v38h-45zM231 164h45v38h-45zM296 164h45v38h-45z" fill="#8ea8e8"/><path d="M105 170h33M170 170h33M237 170h33M302 170h33" stroke="#dbe5ff" stroke-width="4"/><path d="M99 207h45v44H99zM296 207h45v44h-45z" fill="#9db3ec"/><path d="M176 258v-54c0-23 18-42 42-42s42 19 42 42v54z" fill="#4058a7"/><path d="M199 258v-49c0-10 8-18 19-18s19 8 19 18v49z" fill="#f8d88f"/><path d="M75 258h290" stroke="#e1e8fa" stroke-width="7" stroke-linecap="round"/><circle cx="77" cy="90" r="15" fill="#95d8cf" opacity=".7"/><circle cx="365" cy="71" r="23" fill="#f9d991" opacity=".45"/></svg><small>Built for learning&nbsp;&nbsp; • &nbsp;&nbsp;Made for campus life</small></div>
+ <div class="auth-side">
+  <main class="authbox" id="loginBox" data-role="{{ login_role|default:'student' }}"><span class="login-kicker">CampusOne</span><h2 id="loginTitle">{% if login_role == 'admin' %}Admin login{% elif login_role == 'teacher' %}Teacher login{% else %}Student login{% endif %}</h2><p class="muted">Sign in to your Student Management System workspace.</p>
+   <nav class="role-picker" aria-label="Choose demo login role"><a href="/admin/login/" class="{% if login_role == 'admin' %}active{% endif %}" {% if login_role == 'admin' %}aria-current="page"{% endif %}>Admin</a><a href="/teacher/login/" class="{% if login_role == 'teacher' %}active{% endif %}" {% if login_role == 'teacher' %}aria-current="page"{% endif %}>Teacher</a><a href="/student/login/" class="{% if login_role != 'admin' and login_role != 'teacher' %}active{% endif %}" {% if login_role != 'admin' and login_role != 'teacher' %}aria-current="page"{% endif %}>Student</a></nav>
+   <form id="loginForm"><div class="field"><label for="loginUsername">Username</label><input id="loginUsername" required autocomplete="username" placeholder="Enter your username"></div><div class="field"><label for="loginPass">Password</label><div class="password-field"><input id="loginPass" type="password" required autocomplete="current-password" placeholder="Enter your password"><button class="password-toggle" id="passwordToggle" type="button" aria-label="Show password" aria-pressed="false">Show</button></div></div><div class="login-options"><label class="remember-option"><input id="rememberMe" type="checkbox"> Remember me</label><a class="forgot-link" id="forgotPassword" href="#">Forgot password?</a></div><div class="login-error hidden" id="loginError" role="alert"></div><button class="btn primary block login-submit" id="loginSubmit" type="submit"><span id="loginSubmitLabel">Sign in</span></button></form>
+   <div class="auth-divider">or</div><div class="demo-auth-actions {% if not google_oauth_enabled or login_role == 'admin' or login_role == 'teacher' %}single-action{% endif %}">{% if google_oauth_enabled and login_role != 'admin' and login_role != 'teacher' %}<a class="demo-auth-button" id="googleDemoButton" href="{% provider_login_url 'google' process='login' %}"><span class="google-g" aria-hidden="true">G</span>Continue with Google</a>{% endif %}<button class="demo-auth-button {% if login_role == 'admin' or login_role == 'teacher' %}hidden{% endif %}" id="signupDemoButton" type="button"><span aria-hidden="true">＋</span>Create account</button></div><div class="login-info hidden" id="demoAuthNotice" role="status" aria-live="polite"></div>
+   {% if show_demo_credentials %}<section class="demo" aria-label="Demo credentials"><div class="demo-title">Local demo credentials <span>Development only</span></div><div class="demo-grid"><div class="demo-row"><b>Admin</b><code>admin / admin123</code></div><div class="demo-row"><b>Teacher</b><code>teacher / teacher123</code></div><div class="demo-row"><b>Student</b><code>student / student123</code></div></div></section>{% endif %}<p class="login-footnote">Student self-registration is available. Admin and teacher access requires staff privileges.</p>
+  </main>
+  <section class="authbox hidden" id="signupBox" aria-labelledby="signupTitle">
+   <span class="login-kicker">CampusOne</span><h2 id="signupTitle">Create a student account</h2><p class="muted">Register to access your student workspace.</p>
+   <form id="signupForm">
+    <div class="field"><label for="signupFirstName">First name</label><input id="signupFirstName" name="first_name" required autocomplete="given-name"></div>
+    <div class="field"><label for="signupLastName">Last name</label><input id="signupLastName" name="last_name" required autocomplete="family-name"></div>
+    <div class="field"><label for="signupUsername">Username</label><input id="signupUsername" name="username" required maxlength="150" autocomplete="username"></div>
+    <div class="field"><label for="signupEmail">Email address</label><input id="signupEmail" name="email" type="email" required maxlength="254" autocomplete="email"></div>
+    <div class="field"><label for="signupPassword">Password</label><input id="signupPassword" name="password" type="password" required autocomplete="new-password"></div>
+    <div class="field"><label for="signupPasswordConfirm">Confirm password</label><input id="signupPasswordConfirm" type="password" required autocomplete="new-password"></div>
+    <div class="login-error hidden" id="signupError" role="alert"></div>
+    <button class="btn primary block login-submit" id="signupSubmit" type="submit">Create student account</button>
+   </form>
+   <p class="login-footnote">Your account is a student account. Campus staff must link it to an official student record before personal academic data is available.</p>
+   <button class="demo-auth-button" id="backToLogin" type="button">Back to sign in</button>
+  </section>
+ </div>
+</section>
+<div class="app hidden" id="app"><aside class="sidebar"><div class="brand"><b>C1</b>CampusOne</div><div class="navlabel" id="navLabel">WORKSPACE</div><nav class="nav" id="roleNav" aria-label="Main navigation"></nav><div class="sideuser"><span id="sideName">CampusOne demo user</span><small id="sideRole">Demo account</small></div></aside>
+ <main><header class="top"><div class="crumb">CampusOne&nbsp; / &nbsp;<b id="crumb" style="color:#344054">Dashboard</b></div><div class="topright"><span class="role-chip" id="userRole"></span><span class="avatar" id="userAvatar">C1</span><span class="who" id="userName">CampusOne</span><button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark/light mode">☾</button><button class="btn light" onclick="logout()">Log out</button></div></header><section class="content" id="content"></section></main></div>
+<div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h2 id="modalTitle">Add record</h2><button class="act" onclick="closeModal()">✕</button></div><form id="recordForm"><div class="formgrid" id="formgrid"></div><div class="modalactions"><button type="button" class="btn light" onclick="closeModal()">Cancel</button><button class="btn primary">Save record</button></div></form></div></div><div class="toast" id="toast"></div>
+<script>
+const db={students:[],departments:[],courses:[],attendance:[],examinations:[],profile:null};
+const $=id=>document.getElementById(id);let user=null,page="dashboard",editType="",editIndex=null;
+const rolePages={
+ admin:["dashboard","students","departments","courses","attendance","examinations","settings"],
+ teacher:["dashboard","students","courses","attendance","examinations"],
+ student:["dashboard","profile","courses","attendance","examinations"]
+};
+const roleNavigation={
+ admin:[["dashboard","▦","Dashboard"],["students","♙","Students"],["departments","▤","Departments"],["courses","▣","Courses"],["attendance","▧","Attendance"],["examinations","◫","Examinations"],["settings","⚙","Settings"]],
+ teacher:[["dashboard","▦","Dashboard"],["students","♙","Students"],["courses","▣","Courses"],["attendance","▧","Attendance"],["examinations","◫","Examinations"]],
+ student:[["dashboard","▦","Dashboard"],["profile","♙","My Profile"],["courses","▣","My Courses"],["attendance","▧","My Attendance"],["examinations","◫","Examinations"]]
+};
+const roleLoginPaths={admin:"/admin/login/",teacher:"/teacher/login/",student:"/student/login/"};
+const roleDashboardPaths={admin:"/admin/dashboard/",teacher:"/teacher/dashboard/",student:"/student/dashboard/"};
+
+function configureRoleNavigation(role){
+ const nav=$("roleNav");
+ nav.innerHTML=roleNavigation[role].map(([key,icon,label])=>`<a href="#${key}" data-page="${key}"><i aria-hidden="true">${icon}</i><span>${label}</span></a>`).join("");
+ $("navLabel").textContent=role==="admin"?"ADMIN WORKSPACE":role==="teacher"?"TEACHER WORKSPACE":"STUDENT WORKSPACE";
+ $("sideRole").textContent=`${role[0].toUpperCase()+role.slice(1)} demo account`;
+ nav.querySelectorAll("[data-page]").forEach(link=>link.addEventListener("click",event=>{
+  event.preventDefault();
+  navigateToPage(link.dataset.page);
+ }));
+}
+
+
+async function syncStudentsFromServer(strict = false) {
+    try {
+        const response = await fetch('/api/students/');
+
+        if (!response.ok) {
+            throw new Error('Failed to load students');
+        }
+
+        const students = await response.json();
+
+        db.students = students.map(s => ({
+            first: s.first_name,
+            last: s.last_name,
+            id: String(s.student_id),
+            dept: s.department || "",
+            email: s.email,
+            phone: s.phone || "",
+            gender: s.gender || "",
+            dob: s.date_of_birth || "",
+            city: s.city || "",
+            admission_date: s.admission_date || "",
+            status: s.status
+        }));
+
+        if (page === "students" || page === "dashboard") {
+            render(page);
+        }
+
+    } catch (error) {
+        console.error("Student API Error:", error);
+        if (strict) throw new Error("Unable to refresh student records.");
+        toast("Unable to load students from database.");
+    }
+}
+
+
+async function syncDepartmentsFromServer(strict = false) {
+    try {
+        const response = await fetch('/api/departments/');
+
+        if (!response.ok) {
+            throw new Error('Failed to load departments');
+        }
+
+        const departments = await response.json();
+
+        db.departments = departments.map(d => ({
+            id: String(d.department_id),
+            name: d.name,
+            hod: d.hod,
+            location: d.location,
+            students: d.students
+        }));
+
+        if (page === "departments" || page === "dashboard") {
+            render(page);
+        }
+
+    } catch (error) {
+        console.error("Department API Error:", error);
+        if (strict) throw new Error("Unable to refresh department records.");
+        toast("Unable to load departments from database.");
+    }
+}
+
+async function syncCoursesFromServer(strict = false) {
+    try {
+        const response = await fetch('/api/courses/');
+
+        if (!response.ok) {
+            throw new Error('Failed to load courses');
+        }
+
+        const courses = await response.json();
+
+        db.courses = courses.map(c => ({
+            id: String(c.course_id),
+            name: c.name,
+            code: c.code,
+            dept: c.dept,
+            duration: c.duration,
+            status: c.status
+        }));
+
+        if (page === "courses" || page === "dashboard") {
+            render(page);
+        }
+
+    } catch (error) {
+        console.error("Course API Error:", error);
+        if (strict) throw new Error("Unable to refresh course records.");
+        toast("Unable to load courses from database.");
+    }
+}
+
+async function syncAttendanceFromServer(strict = false) {
+    try {
+        const response = await fetch('/api/attendance/');
+
+        if (!response.ok) {
+            throw new Error('Failed to load attendance');
+        }
+
+        const records = await response.json();
+
+        db.attendance = records.map(a => ({
+            id: String(a.id),
+            student: a.student,
+            date: a.date,
+            course: a.course,
+            status: a.status
+        }));
+
+        if (page === "attendance" || page === "dashboard") {
+            render(page);
+        }
+
+    } catch (error) {
+        console.error("Attendance API Error:", error);
+        if (strict) throw new Error("Unable to refresh attendance records.");
+        toast("Unable to load attendance from database.");
+    }
+}
+
+async function syncExaminationsFromServer(strict = false) {
+    try {
+        const response = await fetch('/api/examinations/');
+
+        if (!response.ok) {
+            throw new Error('Failed to load examinations');
+        }
+
+        const records = await response.json();
+
+        db.examinations = records.map(e => ({
+            id: String(e.id),
+            name: e.name,
+            course: e.course,
+            date: e.date,
+            status: e.status
+        }));
+
+        if (page === "examinations" || page === "dashboard") {
+            render(page);
+        }
+
+    } catch (error) {
+        console.error("Examination API Error:", error);
+        if (strict) throw new Error("Unable to refresh examination records.");
+        toast("Unable to load examinations from database.");
+    }
+}
+
+async function syncStudentProfile(strict = false) {
+    try {
+        const response = await fetch('/api/students/me/');
+        if (!response.ok) throw new Error('Failed to load your student profile');
+        const result = await response.json();
+        db.profile = result.student;
+    } catch (error) {
+        console.error("Student profile API Error:", error);
+        if (strict) throw new Error("Unable to refresh your student profile.");
+        toast("Unable to load your student profile.");
+    }
+}
+
+async function syncAllData() {
+    if (!user) return;
+    const syncTasks=[
+        syncStudentsFromServer(),
+        syncCoursesFromServer(),
+        syncAttendanceFromServer(),
+        syncExaminationsFromServer()
+    ];
+    if(user.role==="admin") syncTasks.push(syncDepartmentsFromServer());
+    if(user.role==="student") syncTasks.push(syncStudentProfile());
+    await Promise.all(syncTasks);
+    render(page);
+}
+
+async function navigateToPage(selectedPage) {
+    if(!user||!rolePages[user.role]?.includes(selectedPage)){
+        toast("You do not have access to that page.");
+        return;
+    }
+    page = selectedPage;
+    window.history.replaceState(null,"",`#${selectedPage}`);
+
+    if (selectedPage === "dashboard") {
+        await syncAllData();
+        return;
+    }
+
+    const syncFunctions = {
+        students: syncStudentsFromServer,
+        departments: syncDepartmentsFromServer,
+        courses: syncCoursesFromServer,
+        attendance: syncAttendanceFromServer,
+        examinations: syncExaminationsFromServer,
+        profile: syncStudentProfile
+    };
+
+    if (syncFunctions[selectedPage]) {
+        await syncFunctions[selectedPage]();
+    }
+
+    render(selectedPage);
+}
+
+function toast(s){$("toast").textContent=s;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2400)}
+function csrfToken(){const item=document.cookie.split("; ").find(value=>value.startsWith("csrftoken="));return item?decodeURIComponent(item.split("=")[1]):""}
+function requestHeaders(headers={}){return {...headers,"X-CSRFToken":csrfToken()}}
+function showLoginError(message=""){$("loginError").textContent=message;$("loginError").classList.toggle("hidden",!message)}
+function showSignupError(message=""){$("signupError").textContent=message;$("signupError").classList.toggle("hidden",!message)}
+async function enter(identity,requestedPage="dashboard"){
+ if(!rolePages[identity.role])throw new Error("The server returned an unknown account role.");
+ user=identity;
+ window.history.replaceState(null,"",roleDashboardPaths[identity.role]+`#${requestedPage||"dashboard"}`);
+ $("auth").classList.add("hidden");
+ $("app").classList.remove("hidden");
+ $("sideName").textContent=identity.name||identity.username;
+ $("userName").textContent=identity.name||identity.username;
+ $("userRole").textContent=identity.role;
+ $("userAvatar").textContent=(identity.name||identity.username).split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();
+ configureRoleNavigation(identity.role);
+ page="dashboard";
+ await syncAllData();
+ if(requestedPage&&requestedPage!=="dashboard"&&rolePages[identity.role].includes(requestedPage)){
+  await navigateToPage(requestedPage);
+ }
+}
+$("loginForm").onsubmit=async e=>{
+ e.preventDefault();
+ showLoginError();
+ const submit=$("loginSubmit");
+ submit.disabled=true;
+ $("loginSubmitLabel").innerHTML='<span class="login-spinner" aria-hidden="true"></span> Signing in...';
+ try{
+  const role=$("loginBox").dataset.role||"student";
+  const response=await fetch("/api/auth/login/",{method:"POST",headers:requestHeaders({"Content-Type":"application/json"}),body:JSON.stringify({username:$("loginUsername").value.trim(),password:$("loginPass").value,role,remember_me:$("rememberMe").checked})});
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error||"Sign in failed");
+  await enter(result);
+ }catch(error){
+  console.error("Sign-in error:",error);
+  showLoginError(error.message||"Unable to sign in. Check your username and password and try again.");
+ }finally{
+  submit.disabled=false;
+  $("loginSubmitLabel").textContent="Sign in";
+ }
+};
+$("passwordToggle").addEventListener("click",()=>{
+ const password=$("loginPass");
+ const showing=password.type==="password";
+ password.type=showing?"text":"password";
+ $("passwordToggle").textContent=showing?"Hide":"Show";
+ $("passwordToggle").setAttribute("aria-label",showing?"Hide password":"Show password");
+ $("passwordToggle").setAttribute("aria-pressed",showing?"true":"false");
+});
+function showDemoAuthNotice(message){
+ $("demoAuthNotice").textContent=message;
+ $("demoAuthNotice").classList.remove("hidden");
+}
+$("signupDemoButton").addEventListener("click",()=>{
+ if(($("loginBox").dataset.role||"student")!=="student")return;
+ $("loginBox").classList.add("hidden");
+ $("signupBox").classList.remove("hidden");
+ showSignupError();
+ $("demoAuthNotice").classList.add("hidden");
+});
+$("backToLogin").addEventListener("click",()=>{
+ $("signupBox").classList.add("hidden");
+ $("loginBox").classList.remove("hidden");
+ showSignupError();
+});
+$("signupForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ showSignupError();
+ const submit=$("signupSubmit");
+ submit.disabled=true;
+ try{
+  const password=$("signupPassword").value;
+  if(password!==$("signupPasswordConfirm").value)throw new Error("Passwords do not match.");
+  const response=await fetch("/api/auth/signup/",{
+   method:"POST",
+   headers:requestHeaders({"Content-Type":"application/json"}),
+   body:JSON.stringify({
+    first_name:$("signupFirstName").value.trim(),
+    last_name:$("signupLastName").value.trim(),
+    username:$("signupUsername").value.trim(),
+    email:$("signupEmail").value.trim(),
+    password
+   })
+  });
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error||"Unable to create the account.");
+  $("loginUsername").value=result.username;
+  $("signupForm").reset();
+  $("signupBox").classList.add("hidden");
+  $("loginBox").classList.remove("hidden");
+  showDemoAuthNotice("Student account created. Sign in with your new username and password.");
+ }catch(error){
+  console.error("Student sign-up error:",error);
+  showSignupError(error.message||"Unable to create your account.");
+ }finally{
+  submit.disabled=false;
+ }
+});
+$("forgotPassword").addEventListener("click",event=>{
+ event.preventDefault();
+ showLoginError("Password reset is not available yet. Contact a campus administrator for help.");
+});
+async function logout(){
+ try{
+  const loginPath=roleLoginPaths[user?.role]||roleLoginPaths.student;
+  const response=await fetch("/api/auth/logout/",{method:"POST",headers:requestHeaders()});
+  if(!response.ok)throw new Error("Unable to log out.");
+  window.location.href=loginPath;
+ }catch(error){
+  console.error("Sign-out error:",error);
+  toast(error.message||"Unable to log out.");
+ }
+}
+async function restoreSession(){
+ try{
+  const response=await fetch("/api/auth/session/");
+  if(!response.ok)throw new Error("Unable to verify your session.");
+  const identity=await response.json();
+  if(identity.authenticated)await enter(identity,window.location.hash.slice(1));
+ }catch(error){
+  console.error("Session restore error:",error);
+  toast(error.message);
+ }
+}
+function esc(x){return String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function head(t,d,b=""){return `<div class="head"><div><h1>${t}</h1><p>${d}</p></div>${b}</div>`}
+function stat(t,n,sub){return `<div class="stat"><label>${t}</label><strong>${n}</strong><small>${sub}</small></div>`}
+function table(title,desc,cols,rows,tool=""){return `<section class="panel"><div class="panelhead"><div><h2>${title}</h2><p>${desc}</p></div><div class="tools">${tool}</div></div><div style="overflow:auto"><table id="recordsTable"><thead><tr>${cols.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows||`<tr><td colspan="${cols.length}" class="empty">No records found.</td></tr>`}</tbody></table></div><div class="foot">CampusOne · ${rows?"Records displayed":"No records"}</div></section>`}
+function searchTool(){return `<input class="search" id="search" placeholder="Search records..." oninput="filterRows()">`}
+function filterRows(){const query=$("search").value.toLowerCase();document.querySelectorAll("#recordsTable tbody tr").forEach(row=>row.style.display=row.innerText.toLowerCase().includes(query)?"":"none")}
+function upcomingExams(limit=5){
+ const date=new Date(),today=`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
+ const exams=db.examinations.filter(exam=>exam.status==="Upcoming"&&exam.date>=today).sort((a,b)=>a.date.localeCompare(b.date));
+ return Number.isFinite(limit)?exams.slice(0,limit):exams;
+}
+function examRows(records){return records.map(exam=>`<tr><td>${esc(exam.name)}</td><td>${esc(exam.course)}</td><td>${esc(exam.date)}</td><td><span class="pill ${esc(exam.status)}">${esc(exam.status)}</span></td></tr>`).join("")}
+function emptyState(title,message){return `<div class="empty-state"><strong>${title}</strong>${message}</div>`}
+function renderAdminDashboard(content){
+ const total=db.attendance.length,present=db.attendance.filter(record=>record.status==="Present").length;
+ const percentage=total?Math.round(present/total*100):0,upcoming=upcomingExams(),upcomingCount=upcomingExams(Infinity).length;
+ const recent=db.students.slice(-4).reverse().map(student=>`<tr><td>${esc(student.first)} ${esc(student.last)}</td><td>${esc(student.id)}</td><td>${esc(student.dept)}</td><td><span class="pill ${esc(student.status)}">${esc(student.status)}</span></td></tr>`).join("");
+ content.innerHTML=head("Admin dashboard","A live overview of your campus records.",`<button class="btn primary" onclick="openRecord('students')">＋ Add student</button>`)
+  +`<div class="stats">${stat("Total Students",db.students.length,"Registered records")}${stat("Active Students",db.students.filter(student=>student.status==="Active").length,"Currently active")}${stat("Departments",db.departments.length,"Academic departments")}${stat("Courses",db.courses.length,"Available courses")}${stat("Attendance",percentage+"%","Present attendance")}${stat("Upcoming Exams",upcomingCount,"Scheduled next")}</div>`
+  +table("Recently Added Students","Latest student records.",["STUDENT","STUDENT ID","DEPARTMENT","STATUS"],recent)
+  +table("Upcoming Examinations","Your next scheduled examinations.",["EXAMINATION","COURSE","DATE","STATUS"],examRows(upcoming))
+  +`<div class="twocol"><section class="panel"><div class="panelhead"><div><h2>Quick actions</h2><p>Common administration tasks.</p></div></div><div class="quick"><button onclick="openRecord('students')">＋<b>Add student</b><span>Create student profile</span></button><button onclick="navigateToPage('attendance')">▧<b>Attendance</b><span>Review attendance</span></button><button onclick="navigateToPage('courses')">▣<b>Manage courses</b><span>Academic courses</span></button><button onclick="navigateToPage('examinations')">◫<b>Examinations</b><span>Exam schedule</span></button></div></section><section class="panel"><div class="panelhead"><div><h2>Institution snapshot</h2><p>Current academic records.</p></div></div><div style="padding:15px 19px;font-size:12px;line-height:2.7">Inactive students <b style="float:right">${db.students.filter(student=>student.status==="Inactive").length}</b><hr style="border:0;border-top:1px solid #eee">Attendance entries <b style="float:right">${db.attendance.length}</b><hr style="border:0;border-top:1px solid #eee">Upcoming exams <b style="float:right">${db.examinations.filter(exam=>exam.status==="Upcoming").length}</b></div></section></div>`;
+}
+function renderTeacherDashboard(content){
+ const date=new Date(),today=`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
+ const attendanceToday=db.attendance.filter(record=>record.date===today).length,upcoming=upcomingExams(),upcomingCount=upcomingExams(Infinity).length;
+ content.innerHTML=head("Teacher dashboard",`Welcome back, ${esc(user.name)}. Here is your teaching overview.`)
+  +`<div class="stats">${stat("Total Students",db.students.length,"Student records")}${stat("Assigned Courses","—","Teacher-course assignments are not tracked yet")}${stat("Today's Attendance",attendanceToday,"Entries recorded today")}${stat("Upcoming Exams",upcomingCount,"Scheduled next")}</div>`
+  +table("Upcoming Examinations","Upcoming campus examination schedule.",["EXAMINATION","COURSE","DATE","STATUS"],examRows(upcoming))
+  +`<section class="panel"><div class="panelhead"><div><h2>Attendance management</h2><p>Record attendance for a student. Existing records remain available for review.</p></div><button class="btn primary" onclick="navigateToPage('attendance')">＋ Mark attendance</button></div><div class="dashboard-note" style="padding:0 19px 17px">Attendance changes are saved through the protected CampusOne API.</div></section>`;
+}
+function renderStudentDashboard(content){
+ const profile=db.profile,attendance=db.attendance,present=attendance.filter(record=>record.status==="Present").length;
+ const percentage=attendance.length?Math.round(present/attendance.length*100)+"%":"—",upcoming=upcomingExams();
+ const welcome=profile?`Welcome, ${esc(profile.first_name)}.`:`Welcome, ${esc(user.name)}.`;
+ const subheading=profile?`Student ID ${esc(profile.student_id)} · ${esc(profile.department||"Department not assigned")}`:"Your account is not linked to an official student record yet. Contact campus staff to link it.";
+ const courseContent=db.courses.length
+  ?`<div style="overflow:auto"><table><thead><tr><th>COURSE</th><th>CODE</th><th>DEPARTMENT</th></tr></thead><tbody>${db.courses.map(course=>`<tr><td>${esc(course.name)}</td><td>${esc(course.code)}</td><td>${esc(course.dept)}</td></tr>`).join("")}</tbody></table></div>`
+  :emptyState("No course enrollments yet","The current database does not store student course enrollments.");
+ content.innerHTML=head(welcome,subheading)
+  +`<div class="stats">${stat("Student ID",profile?esc(profile.student_id):"—","CampusOne student record")}${stat("Department",profile?esc(profile.department||"Not assigned"):"—","Current department")}${stat("Enrolled Courses",db.courses.length,db.courses.length?"Linked course records":"No enrollment data available")}${stat("Attendance",percentage,attendance.length?"Your recorded attendance":"No linked attendance records")}</div>`
+  +table("Upcoming Examinations","Scheduled examinations.",["EXAMINATION","COURSE","DATE","STATUS"],examRows(upcoming))
+  +`<div class="twocol"><section class="panel"><div class="panelhead"><div><h2>My courses</h2><p>Courses linked to your student record.</p></div><button class="act" onclick="navigateToPage('courses')">View courses</button></div><div style="padding:16px">${courseContent}</div></section><section class="panel"><div class="panelhead"><div><h2>Examination results</h2><p>Results are shown when available in the database.</p></div><span class="readonly-badge">Read only</span></div><div style="padding:16px">${emptyState("No results available","There are no examination result records in the current database.")}</div></section></div>`;
+}
+function render(p){
+ if(!user||!rolePages[user.role]?.includes(p)){toast("You do not have access to that page.");return}
+ page=p;
+ document.querySelectorAll("[data-page]").forEach(link=>link.classList.toggle("active",link.dataset.page===p));
+ const labels={dashboard:"Dashboard",profile:"My Profile",students:"Students",departments:"Departments",courses:user.role==="student"?"My Courses":"Courses",attendance:user.role==="student"?"My Attendance":"Attendance",examinations:"Examinations",settings:"Settings"};
+ $("crumb").textContent=labels[p]||"Dashboard";
+ const content=$("content");content.classList.remove("page-enter");void content.offsetWidth;content.classList.add("page-enter");
+ if(p==="dashboard"){
+  if(user.role==="admin")renderAdminDashboard(content);
+  else if(user.role==="teacher")renderTeacherDashboard(content);
+  else renderStudentDashboard(content);
+  return;
+ }
+ if(p==="profile"){
+  const profile=db.profile;
+  content.innerHTML=head("My Profile","Your personal student information.")
+   +(profile?`<section class="panel" style="max-width:760px"><div class="panelhead"><div><h2>Student details</h2><p>Your record from the campus database.</p></div><span class="readonly-badge">Read only</span></div><div class="quick profile-grid"><div><span>Full name</span><b>${esc(profile.first_name)} ${esc(profile.last_name)}</b></div><div><span>Student ID</span><b>${esc(profile.student_id)}</b></div><div><span>Department</span><b>${esc(profile.department||"Not assigned")}</b></div><div><span>Email</span><b>${esc(profile.email||"Not provided")}</b></div><div><span>Phone</span><b>${esc(profile.phone||"Not provided")}</b></div></div></section>`:emptyState("Student record not linked","Contact campus staff to link your account to an official student record."));
+  return;
+ }
+ if(p==="settings"){
+  content.innerHTML=head("Settings","Manage your account and application preferences.")+`<section class="panel" style="max-width:700px"><div class="panelhead"><div><h2>Signed-in account</h2><p>Managed by Django.</p></div></div><div style="padding:18px;line-height:2;font-size:13px">Name: <b>${esc(user.name)}</b><br>Username: <b>${esc(user.username)}</b><p class="dashboard-note">Account access and academic records are managed by the server.</p></div></section>`;
+  return;
+ }
+ if(p==="courses"&&user.role==="student"){
+  content.innerHTML=head("My Courses","Course enrollment records linked to your student account.")+emptyState("No course enrollments yet","The current database does not store student course enrollments.");
+  return;
+ }
+ const config={
+  students:{title:"Students",desc:"View student profiles and enrollment status.",fields:["first","last","id","dept","email","phone","status"],labels:["FIRST NAME","LAST NAME","STUDENT ID","DEPARTMENT","EMAIL","PHONE","STATUS"],add:"Student"},
+  departments:{title:"Departments",desc:"Manage academic departments and department heads.",fields:["name","hod","location","students"],labels:["DEPARTMENT","HOD NAME","LOCATION","STUDENT COUNT"],add:"Department"},
+  courses:{title:"Courses",desc:"View courses offered by your institution.",fields:["name","code","dept","duration","status"],labels:["COURSE","COURSE CODE","DEPARTMENT","DURATION","STATUS"],add:"Course"},
+  attendance:{title:user.role==="student"?"My Attendance":"Attendance",desc:user.role==="student"?"View your linked attendance records.":"Review and maintain student attendance entries.",fields:["student","date","course","status"],labels:["STUDENT","DATE","COURSE","STATUS"],add:"Attendance"},
+  examinations:{title:"Examinations",desc:user.role==="student"?"View the examination schedule.":"Manage examination names, dates and status.",fields:["name","course","date","status"],labels:["EXAMINATION","COURSE","DATE","STATUS"],add:"Examination"}
+ };
+ const item=config[p];
+ if(!item){toast("This page is not available.");return}
+ const canEditDelete=user.role==="admin"||(user.role==="teacher"&&p==="examinations");
+ const canCreate=user.role==="admin"||(user.role==="teacher"&&(p==="attendance"||p==="examinations"));
+ const actionsColumn=canEditDelete?["ACTIONS"]:[];
+ const rows=db[p].map((record,index)=>`<tr>${item.fields.map(key=>key==="status"?`<td><span class="pill ${esc(record[key])}">${esc(record[key])}</span></td>`:`<td>${esc(record[key])}</td>`).join("")}${canEditDelete?`<td><button class="act" onclick="openRecord('${p}',${index})">Edit</button><button class="act" onclick="removeRecord('${p}',${index})">Delete</button></td>`:""}</tr>`).join("");
+ const buttonLabel=p==="attendance"&&user.role==="teacher"?"＋ Mark attendance":`＋ Add ${item.add}`;
+ const actionButton=canCreate?`<button class="btn primary" onclick="openRecord('${p}')">${buttonLabel}</button>`:(!canEditDelete?`<span class="readonly-badge">Read only</span>`:"");
+ content.innerHTML=head(item.title,item.desc,actionButton)+table(item.title+" Directory",canEditDelete?"Search, edit or remove records.":canCreate?"Search records or add a new entry.":"Search and view records.",[...item.labels,...actionsColumn],rows,searchTool());
+}
+const schemas={
+ students:[["first","First name","text"],["last","Last name","text"],["dept","Department","dept"],["email","Email","email"],["phone","Phone","tel"],["gender","Gender","gender"],["dob","Date of birth","date"],["city","City","text"],["admission_date","Admission date","date"],["status","Status","status"]],
+ departments:[["name","Department name","text"],["hod","HOD name","text"],["location","Location","text"]],
+ courses:[["name","Course name","text"],["code","Course code","text"],["dept","Department","dept"],["duration","Duration","text"],["status","Status","status"]],
+ attendance:[["student","Student name","text"],["date","Date","date"],["course","Course","text"],["status","Attendance status","attendance"]],
+ examinations:[["name","Examination name","text"],["course","Course","text"],["date","Examination date","date"],["status","Examination status","exam"]]};
+function openRecord(type,index=null){editType=type;editIndex=index;$("modalTitle").textContent=(index===null?"Add ":"Edit ")+type.slice(0,-1);let record=index===null?{}:db[type][index];$("formgrid").innerHTML=schemas[type].map(([k,label,t])=>{let value=esc(record[k]??"");let options=t==="gender"?["Male","Female","Other"]:t==="status"?["Active","Inactive"]:t==="attendance"?["Present","Absent"]:t==="exam"?["Upcoming","Completed","Pending"]:[];if(t==="dept")return `<div class="field"><label>${label}</label><select name="${k}"><option value="">No department</option>${db.departments.map(d=>`<option value="${esc(d.name)}" ${d.name===record[k]?"selected":""}>${esc(d.name)}</option>`).join("")}</select></div>`;if(options.length)return `<div class="field"><label>${label}</label><select name="${k}">${options.map(o=>`<option ${o===(record[k]||options[0])?"selected":""}>${o}</option>`).join("")}</select></div>`;return `<div class="field ${k==="email"?"full":""}"><label>${label}</label><input name="${k}" type="${t}" value="${value}" required></div>`}).join("");$("modalback").classList.add("show")}
+function closeModal() {
+    const modal = $("modalback");
+
+    if (modal) {
+        modal.classList.remove("show");
+    } else {
+        console.error("Modal element with id='modalback' not found.");
+    }
+}
+
+$("recordForm").onsubmit = async e => {
+    e.preventDefault();
+
+    let data = Object.fromEntries(new FormData(e.target).entries());
+
+if (editType === "examinations") {
+    try {
+        const isEditing = editIndex !== null;
+
+        const examinationId = isEditing
+            ? db.examinations[editIndex].id
+            : null;
+
+        const url = isEditing
+            ? `/api/examinations/update/${examinationId}/`
+            : '/api/examinations/add/';
+
+        const response = await fetch(url, {
+            method: isEditing ? 'PUT' : 'POST',
+            headers: requestHeaders({'Content-Type': 'application/json'}),
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || 'Examination operation failed');
+        }
+
+        await syncExaminationsFromServer(true);
+
+        closeModal();
+        render("examinations");
+
+        toast(isEditing
+            ? "Examination updated successfully!"
+            : "Examination added successfully!");
+
+    } catch (error) {
+        console.error("Examination Save Error:", error);
+        toast(error.message);
+    }
+
+    return;
+}
+
+if (editType === "attendance") {
+    try {
+        const isEditing = editIndex !== null;
+
+        const attendanceId = isEditing
+            ? db.attendance[editIndex].id
+            : null;
+
+        const url = isEditing
+            ? `/api/attendance/update/${attendanceId}/`
+            : '/api/attendance/add/';
+
+        const response = await fetch(url, {
+            method: isEditing ? 'PUT' : 'POST',
+            headers: requestHeaders({'Content-Type': 'application/json'}),
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || 'Attendance operation failed');
+        }
+
+        await syncAttendanceFromServer(true);
+
+        closeModal();
+        render("attendance");
+
+        toast(isEditing
+            ? "Attendance updated successfully!"
+            : "Attendance added successfully!");
+
+    } catch (error) {
+        console.error("Attendance Save Error:", error);
+        toast(error.message);
+    }
+
+    return;
+}
+
+// COURSES: ADD AND UPDATE
+if (editType === "courses") {
+    try {
+        const isEditing = editIndex !== null;
+
+        const courseId = isEditing
+            ? db.courses[editIndex].id
+            : null;
+
+        const url = isEditing
+            ? `/api/courses/update/${courseId}/`
+            : '/api/courses/add/';
+
+        const response = await fetch(url, {
+            method: isEditing ? 'PUT' : 'POST',
+            headers: requestHeaders({'Content-Type': 'application/json'}),
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || 'Course operation failed');
+        }
+
+        await syncCoursesFromServer(true);
+
+        closeModal();
+
+        render("courses");
+
+        toast(isEditing
+            ? "Course updated successfully!"
+            : "Course added successfully!");
+
+    } catch (error) {
+        console.error("Course Save Error:", error);
+        toast(error.message);
+    }
+
+    return;
+}
+
+
+if (editType === "departments" && editIndex === null) {
+    try {
+        const response = await fetch('/api/departments/add/', {
+            method: 'POST',
+            headers: requestHeaders({'Content-Type': 'application/json'}),
+            body: JSON.stringify({
+                name: data.name,
+                hod: data.hod,
+                location: data.location
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            toast(result.error || "Department creation failed");
+            return;
+        }
+
+        await syncDepartmentsFromServer(true);
+        closeModal();
+        render("departments");
+        toast("Department saved successfully.");
+        return;
+
+    } catch (error) {
+        console.error(error);
+        toast(error.message || "Department creation failed.");
+        return;
+    }
+}
+
+if (editType === "departments" && editIndex !== null) {
+    try {
+        const departmentId = db.departments[editIndex].id;
+
+        const response = await fetch(
+            `/api/departments/update/${departmentId}/`,
+            {
+                method: 'PUT',
+                headers: requestHeaders({'Content-Type': 'application/json'}),
+                body: JSON.stringify({
+                    name: data.name,
+                    hod: data.hod,
+                    location: data.location
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            toast(result.error || "Update failed");
+            return;
+        }
+
+        await syncDepartmentsFromServer(true);
+        closeModal();
+        render("departments");
+        toast("Department updated successfully.");
+        return;
+
+    } catch (error) {
+        console.error(error);
+        toast(error.message || "Department update failed.");
+        return;
+    }
+}
+
+if (editType === "students") {
+    try {
+        const isEditing = editIndex !== null;
+        const studentId = isEditing ? db.students[editIndex].id : null;
+        const response = await fetch(
+            isEditing ? `/api/students/update/${studentId}/` : "/api/students/add/",
+            {
+                method: isEditing ? "PUT" : "POST",
+                headers: requestHeaders({"Content-Type": "application/json"}),
+                body: JSON.stringify({
+                    first_name: data.first,
+                    last_name: data.last,
+                    email: data.email,
+                    phone: data.phone,
+                    gender: data.gender,
+                    date_of_birth: data.dob || null,
+                    city: data.city,
+                    admission_date: data.admission_date,
+                    status: data.status,
+                    department: data.dept
+                })
+            }
+        );
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Student save failed.");
+
+        await syncStudentsFromServer(true);
+        await syncDepartmentsFromServer(true);
+        closeModal();
+        render("students");
+        toast(isEditing ? "Student updated successfully." : "Student added successfully.");
+    } catch (error) {
+        console.error("Student save error:", error);
+        toast(error.message || "Unable to save student.");
+    }
+    return;
+}
+
+toast("This record type is not supported.");
+};
+
+
+async function removeRecord(type, i) {
+    if (!confirm("Delete this record?")) return;
+
+
+if (type === "examinations") {
+    try {
+        const examinationId = db.examinations[i].id;
+
+        const response = await fetch(
+            `/api/examinations/delete/${examinationId}/`,
+            { method: 'DELETE', headers: requestHeaders() }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || 'Delete failed');
+        }
+
+        await syncExaminationsFromServer(true);
+        render("examinations");
+
+        toast("Examination deleted successfully!");
+
+    } catch (error) {
+        console.error("Examination Delete Error:", error);
+        toast(error.message);
+    }
+
+    return;
+}
+
+if (type === "attendance") {
+    try {
+        const attendanceId = db.attendance[i].id;
+
+        const response = await fetch(
+            `/api/attendance/delete/${attendanceId}/`,
+            { method: 'DELETE', headers: requestHeaders() }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || 'Delete failed');
+        }
+
+        await syncAttendanceFromServer(true);
+        render("attendance");
+
+        toast("Attendance deleted successfully!");
+
+    } catch (error) {
+        console.error("Attendance Delete Error:", error);
+        toast(error.message);
+    }
+
+    return;
+}
+
+// DELETE COURSE FROM MYSQL
+if (type === "courses") {
+    try {
+        const courseId = db.courses[i].id;
+
+        const response = await fetch(
+            `/api/courses/delete/${courseId}/`,
+            {
+                method: 'DELETE',
+                headers: requestHeaders()
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || 'Unable to delete course');
+        }
+
+        await syncCoursesFromServer(true);
+
+        render("courses");
+
+        toast("Course deleted successfully!");
+
+    } catch (error) {
+        console.error("Course Delete Error:", error);
+        toast(error.message);
+    }
+
+    return;
+}
+
+if (type === "departments") {
+    try {
+        const departmentId = db.departments[i].id;
+
+        const response = await fetch(
+            `/api/departments/delete/${departmentId}/`,
+            {method: 'DELETE', headers: requestHeaders()}
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            toast(result.error || "Delete failed");
+            return;
+        }
+
+        await syncDepartmentsFromServer(true);
+        await syncCoursesFromServer(true);
+        render("departments");
+        toast("Department deleted successfully.");
+        return;
+
+    } catch (error) {
+        console.error(error);
+        toast(error.message || "Department deletion failed.");
+        return;
+    }
+}
+
+    if (type === "students") {
+        try {
+            const studentId = db.students[i].id;
+
+            const response = await fetch(
+                `/api/students/delete/${studentId}/`,
+                { method: 'DELETE', headers: requestHeaders() }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                toast(result.error || "Delete failed");
+                return;
+            }
+
+            await syncStudentsFromServer(true);
+            await syncDepartmentsFromServer(true);
+            render("students");
+            toast("Student deleted successfully.");
+            return;
+
+        } catch (error) {
+            console.error(error);
+            toast(error.message || "Student deletion failed.");
+            return;
+        }
+    }
+
+    toast("This record type is not supported.");
+}
+
+
+// Persisted light/dark appearance
+function applyTheme(theme){
+  document.body.dataset.theme=theme;
+  const toggle=document.getElementById("themeToggle");
+  if(toggle){toggle.textContent=theme==="dark"?"☀":"☾";toggle.title=theme==="dark"?"Switch to light mode":"Switch to dark mode";toggle.setAttribute("aria-label",toggle.title);toggle.setAttribute("aria-pressed",theme==="dark"?"true":"false")}
+  localStorage.setItem("cd_theme",theme);
+}
+function toggleTheme(){applyTheme(document.body.dataset.theme==="dark"?"light":"dark");toast(document.body.dataset.theme==="dark"?"Dark mode enabled":"Light mode enabled")}
+(function initTheme(){let saved=localStorage.getItem("cd_theme");applyTheme(saved==="dark"?"dark":"light")})();
+function addRipple(e){
+  const target=e.target.closest(".btn,.act,.quick button,.theme-toggle");
+  if(!target)return;
+  const rect=target.getBoundingClientRect(),diam=Math.max(rect.width,rect.height);
+  const dot=document.createElement("span");dot.className="ripple";dot.style.width=dot.style.height=diam+"px";
+  dot.style.left=(e.clientX-rect.left-diam/2)+"px";dot.style.top=(e.clientY-rect.top-diam/2)+"px";
+  target.appendChild(dot);setTimeout(()=>dot.remove(),600);
+}
+document.addEventListener("click",addRipple);
+
+restoreSession();
+</script></body></html>

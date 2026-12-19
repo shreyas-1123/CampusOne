@@ -1,0 +1,30 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('auth/login/', views.auth_login, name='auth_login'),
+    path('auth/signup/', views.auth_signup, name='auth_signup'),
+    path('auth/logout/', views.auth_logout, name='auth_logout'),
+    path('auth/session/', views.auth_session, name='auth_session'),
+    path('students/me/', views.student_profile, name='student_profile'),
+    path('students/', views.student_list, name='student_list'),
+    path('students/add/', views.add_student, name='add_student'),
+    path('students/update/<int:student_id>/', views.update_student, name='update_student'),
+    path('students/delete/<int:student_id>/', views.delete_student, name='delete_student'),
+    path('departments/', views.department_list, name='department_list'),
+    path('departments/add/', views.add_department, name='add_department'),
+    path('departments/update/<int:department_id>/', views.update_department, name='update_department'),
+    path('departments/delete/<int:department_id>/', views.delete_department, name='delete_department'),
+    path('courses/', views.course_list, name='course_list'),
+    path('courses/add/', views.add_course, name='add_course'),
+    path('courses/update/<int:course_id>/', views.update_course, name='update_course'),
+    path('courses/delete/<int:course_id>/', views.delete_course, name='delete_course'),
+    path('attendance/', views.attendance_list, name='attendance_list'),
+    path('attendance/add/', views.add_attendance, name='add_attendance'),
+    path('attendance/update/<int:attendance_id>/', views.update_attendance, name='update_attendance'),
+    path('attendance/delete/<int:attendance_id>/', views.delete_attendance, name='delete_attendance'),
+    path('examinations/', views.examination_list, name='examination_list'),
+    path('examinations/add/', views.add_examination, name='add_examination'),
+    path('examinations/update/<int:examination_id>/', views.update_examination, name='update_examination'),
+    path('examinations/delete/<int:examination_id>/', views.delete_examination, name='delete_examination'),
+]
